@@ -10,6 +10,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.sql.Types;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -74,6 +75,16 @@ class QueryExecutor {
         }
     }
 
+    void ddl(String query) {
+        try (Connection connection = DriverManager.getConnection(dbURL, dbUser, dbPass)) {
+            try (Statement statement = connection.createStatement()) {
+                statement.execute(query);
+            }
+        } catch (Exception e) {
+            throw new OrmException("Error creating table", e);
+        }
+    }
+
     private List<Map<String, Object>> getResultByQuery(String query, int fieldsNumber) {
         List<Map<String, Object>> res = new ArrayList<>();
         try (Connection connection = DriverManager.getConnection(dbURL, dbUser, dbPass)) {
@@ -126,6 +137,8 @@ class QueryExecutor {
 
         return res;
     }
+
+
 
 
     private String getPlaceHolder(int number) {

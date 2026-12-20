@@ -15,9 +15,6 @@ public class Connector {
     protected static String ddlAuto; // create / create-drop / update
     private static Properties properties;
 
-    static {
-        init();
-    }
 
 //  public static Connection getConnection() {
 //    try (Connection con = DriverManager.getConnection(dbURL, dbUser, dbPass)) {
@@ -27,7 +24,7 @@ public class Connector {
 //    }
 //  }
 
-    private static void init() {
+    protected static void init() {
         dbURL = getProperty("db.url");
         dbUser = getProperty("db.user");
         dbPass = getProperty("db.password");
